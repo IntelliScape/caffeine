@@ -38,6 +38,10 @@
 	[defaults registerDefaults:defaultValues];
     [defaults synchronize];
     
+    // The permission window's GIF would otherwise play from launch on, with the window closed.
+    [self setAnimates:NO inView:[accessibilityPermissionWindow contentView]];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(accessibilityPermissionWindowWillClose:) name:NSWindowWillCloseNotification object:accessibilityPermissionWindow];
+
     if(![[NSUserDefaults standardUserDefaults] boolForKey:@"SuppressLaunchMessage"]) {
         [self showPreferences:nil];
     }
@@ -274,7 +278,19 @@
     return YES;
 }
 
+- (void)setAnimates:(BOOL)animates inView:(NSView *)view {
+    if([view isKindOfClass:[NSImageView class]])
+        [(NSImageView *)view setAnimates:animates];
+    for(NSView *subview in [view subviews])
+        [self setAnimates:animates inView:subview];
+}
+
+- (void)accessibilityPermissionWindowWillClose:(NSNotification *)notification {
+    [self setAnimates:NO inView:[accessibilityPermissionWindow contentView]];
+}
+
 -(IBAction)showAccessibilityPrompt:(id)sender {
+    [self setAnimates:YES inView:[accessibilityPermissionWindow contentView]];
     [NSApp activateIgnoringOtherApps:YES];
     [accessibilityPermissionWindow center];
     [accessibilityPermissionWindow setIsVisible:YES];
