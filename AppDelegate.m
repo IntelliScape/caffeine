@@ -16,7 +16,6 @@
 
 - (id)init {
 	[super init];
-	timer = [[NSTimer scheduledTimerWithTimeInterval:10.0 target:self selector:@selector(timer:) userInfo:nil repeats:YES] retain];
 	webBaseURL = @"https://www.intelliscapesolutions.com/apps/caffeine";
     
 	// Workaround for a bug in Snow Leopard where Caffeine would prevent the computer from going to sleep when another account was active.
@@ -27,6 +26,9 @@
 }
 
 - (void)awakeFromNib {
+    // Also called for Windows.xib, which has us as its owner.
+    if(menuView) return;
+
     menuView = [[LCMenuIconView alloc] initWithFrame:NSZeroRect];
     [menuView setMenu:menu];
     [menuView setAction:@selector(toggleActive:)];
@@ -47,6 +49,18 @@
     }
 }
 
+// The windows are rarely opened and cost several MB, so they are only loaded when first needed.
+- (void)loadWindows {
+    if(windowObjects) return;
+    if(![[NSBundle mainBundle] loadNibNamed:@"Windows" owner:self topLevelObjects:&windowObjects]) {
+        NSLog(@"Failed to load Windows.xib");
+        return;
+    }
+    [windowObjects retain];
+    [self setAccessibilityAnimationEnabled:NO];
+    [accessibilityPermissionWindow setDelegate:self];
+}
+
 # pragma mark - Activation & Deactivation Methods
 
 - (void)activateWithTimeoutDuration:(NSTimeInterval)interval {
@@ -57,6 +71,10 @@
 	timeoutTimer = nil;
 	if(interval > 0)
 		timeoutTimer = [[NSTimer scheduledTimerWithTimeInterval:interval target:self selector:@selector(timeoutReached:) userInfo:nil repeats:NO] retain];
+	if(!timer) {
+		timer = [[NSTimer scheduledTimerWithTimeInterval:10.0 target:self selector:@selector(timer:) userInfo:nil repeats:YES] retain];
+		[timer setTolerance:2.0];
+	}
 	isActive = YES;
 	[menuView setActive:isActive];
 	
@@ -72,6 +90,9 @@
 
 - (void)deactivate {
 	isActive = NO;
+	[timer invalidate];
+	[timer release];
+	timer = nil;
 	if(timeoutTimer) [[timeoutTimer autorelease] invalidate];
 	timeoutTimer = nil;
 	[menuView setActive:isActive];
@@ -274,7 +295,28 @@
     return YES;
 }
 
+// AppKit keeps animating a GIF even when its window is hidden, so only keep it loaded while the window is open.
+-(void)setAccessibilityAnimationEnabled:(BOOL)enabled {
+    NSImage *image = nil;
+    if(enabled) {
+        NSString *path = [[NSBundle mainBundle] pathForResource:@"AccessibilityPermission" ofType:@"gif"];
+        image = [[[NSImage alloc] initWithContentsOfFile:path] autorelease];
+    }
+    for(NSView *view in [[accessibilityPermissionWindow contentView] subviews]) {
+        if([view isKindOfClass:[NSImageView class]]) {
+            [(NSImageView *)view setAnimates:enabled];
+            [(NSImageView *)view setImage:image];
+        }
+    }
+}
+
+-(void)windowWillClose:(NSNotification *)note {
+    [self setAccessibilityAnimationEnabled:NO];
+}
+
 -(IBAction)showAccessibilityPrompt:(id)sender {
+    [self loadWindows];
+    if(![accessibilityPermissionWindow isVisible]) [self setAccessibilityAnimationEnabled:YES];
     [NSApp activateIgnoringOtherApps:YES];
     [accessibilityPermissionWindow center];
     [accessibilityPermissionWindow setIsVisible:YES];
@@ -294,6 +336,7 @@
 }
 
 - (IBAction)showPreferences:(id)sender {
+    [self loadWindows];
     [NSApp activateIgnoringOtherApps:YES];
     [firstTimeWindow setBackgroundColor:[NSColor windowBackgroundColor]];
     [firstTimeWindow center];
@@ -358,6 +401,7 @@
     [timer invalidate];
     [timer release];
     [menuView release];
+    [windowObjects release];
     [timeoutTimer release];
     [super dealloc];
 }

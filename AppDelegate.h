@@ -27,11 +27,12 @@ extern OSErr UpdateSystemActivity(UInt8 activity);
 
 
 
-@interface AppDelegate : NSObject {
+@interface AppDelegate : NSObject <NSWindowDelegate> {
 	BOOL isActive;
 	BOOL userSessionIsActive;
 	NSTimer *timer;
 	NSTimer *timeoutTimer;
+	NSArray *windowObjects;
 	
 	LCMenuIconView *menuView;
 	IBOutlet NSMenu *menu;
