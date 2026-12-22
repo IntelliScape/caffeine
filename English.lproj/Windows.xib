@@ -6,126 +6,18 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="NSApplication"/>
-        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
-        <customObject id="-3" userLabel="Application" customClass="NSObject">
-            <connections>
-                <outlet property="delegate" destination="209" id="339"/>
-            </connections>
-        </customObject>
-        <menu title="Menu" autoenablesItems="NO" id="206" userLabel="Icon Menu">
-            <items>
-                <menuItem title="Caffeine is active" hidden="YES" enabled="NO" id="349">
-                    <connections>
-                        <action selector="showAbout:" target="209" id="350"/>
-                    </connections>
-                </menuItem>
-                <menuItem isSeparatorItem="YES" id="353"/>
-                <menuItem title="About Caffeine" id="208">
-                    <connections>
-                        <action selector="showAbout:" target="209" id="219"/>
-                    </connections>
-                </menuItem>
-                <menuItem title="Preferences..." id="243">
-                    <connections>
-                        <action selector="showPreferences:" target="209" id="244"/>
-                    </connections>
-                </menuItem>
-                <menuItem isSeparatorItem="YES" id="256"/>
-                <menuItem title="Activate for" id="255">
-                    <modifierMask key="keyEquivalentModifierMask"/>
-                    <menu key="submenu" title="Activate for" id="257">
-                        <items>
-                            <menuItem title="Indefinitely" id="290">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="291"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="Short (testing)" tag="-1" alternate="YES" id="313">
-                                <modifierMask key="keyEquivalentModifierMask" option="YES"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="314"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="1 minute" tag="1" hidden="YES" id="266">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="267"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="5 minutes" tag="5" id="258">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="268"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="10 minutes" tag="10" id="259">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="269"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="15 minutes" tag="15" id="260">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="270"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="30 minutes" tag="30" id="262">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="271"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="1 hour" tag="60" id="263">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="272"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="2 hours" tag="120" id="265">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="273"/>
-                                </connections>
-                            </menuItem>
-                            <menuItem title="5 hours" tag="300" id="292">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                                <connections>
-                                    <action selector="activateWithTimeout:" target="209" id="293"/>
-                                </connections>
-                            </menuItem>
-                        </items>
-                    </menu>
-                </menuItem>
-                <menuItem isSeparatorItem="YES" id="212">
-                    <modifierMask key="keyEquivalentModifierMask" command="YES"/>
-                </menuItem>
-                <menuItem title="Quit" id="207">
-                    <connections>
-                        <action selector="terminate:" target="-2" id="211"/>
-                    </connections>
-                </menuItem>
-            </items>
-            <connections>
-                <outlet property="delegate" destination="209" id="356"/>
-            </connections>
-            <point key="canvasLocation" x="303" y="-129"/>
-        </menu>
-        <customObject id="209" userLabel="AppDelegate" customClass="AppDelegate">
+        <customObject id="-2" userLabel="File's Owner" customClass="AppDelegate">
             <connections>
                 <outlet property="accessibilityPermissionWindow" destination="zTg-e4-6Q5" id="ALv-jU-i44"/>
                 <outlet property="donateWindow" destination="jBd-pw-Pfa" id="VWg-HA-1D3"/>
                 <outlet property="feedbackWindow" destination="NHG-G7-fCZ" id="RDe-ND-oUt"/>
                 <outlet property="firstTimeWindow" destination="220" id="228"/>
                 <outlet property="helpCenterWindow" destination="yqQ-IL-MDB" id="5cL-6j-k9I"/>
-                <outlet property="infoMenuItem" destination="349" id="354"/>
-                <outlet property="infoSeparatorItem" destination="353" id="355"/>
-                <outlet property="menu" destination="206" id="338"/>
                 <outlet property="problemReportInfoPopover" destination="T9U-rq-DHk" id="AO1-cN-XwU"/>
             </connections>
         </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
         <window title="Welcome to Caffeine" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="220" userLabel="First Time/Preferences">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
@@ -197,7 +89,7 @@ DQ
                             <font key="font" metaFont="system"/>
                         </buttonCell>
                         <connections>
-                            <binding destination="209" name="value" keyPath="startsAtLogin" id="343"/>
+                            <binding destination="-2" name="value" keyPath="startsAtLogin" id="343"/>
                         </connections>
                     </button>
                     <popUpButton imageHugsTitle="YES" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="294">
@@ -283,7 +175,7 @@ DQ
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
                             <connections>
-                                <action selector="launchHelpCenter:" target="209" id="4Qf-D5-5YP"/>
+                                <action selector="launchHelpCenter:" target="-2" id="4Qf-D5-5YP"/>
                             </connections>
                         </buttonCell>
                     </button>
@@ -336,7 +228,7 @@ DQ
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
                             <connections>
-                                <action selector="launchFeedback:" target="209" id="8NQ-rI-3E9"/>
+                                <action selector="launchFeedback:" target="-2" id="8NQ-rI-3E9"/>
                             </connections>
                         </buttonCell>
                     </button>
@@ -348,7 +240,7 @@ DQ
                             <font key="font" metaFont="system"/>
                         </buttonCell>
                         <connections>
-                            <action selector="launchSupport:" target="209" id="4jC-IM-MVW"/>
+                            <action selector="launchSupport:" target="-2" id="4jC-IM-MVW"/>
                         </connections>
                     </button>
                     <box verticalHuggingPriority="750" fixedFrame="YES" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="B9j-3f-alA">
@@ -384,7 +276,7 @@ DQ
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
                             <connections>
-                                <action selector="launchDonate:" target="209" id="kC7-Bo-54V"/>
+                                <action selector="launchDonate:" target="-2" id="kC7-Bo-54V"/>
                             </connections>
                         </buttonCell>
                     </button>
@@ -467,7 +359,7 @@ DQ
 </string>
                         </buttonCell>
                         <connections>
-                            <action selector="launchSystemPreferences:" target="209" id="YgA-o6-tDd"/>
+                            <action selector="launchSystemPreferences:" target="-2" id="YgA-o6-tDd"/>
                         </connections>
                     </button>
                     <button horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZTN-lv-z7J">
@@ -478,7 +370,7 @@ DQ
                             <font key="font" metaFont="system"/>
                         </buttonCell>
                         <connections>
-                            <action selector="launchSupportAccessibility:" target="209" id="ngb-hG-tit"/>
+                            <action selector="launchSupportAccessibility:" target="-2" id="ngb-hG-tit"/>
                         </connections>
                     </button>
                 </subviews>

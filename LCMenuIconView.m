@@ -33,7 +33,6 @@
     
     [statusItem drawStatusBarBackgroundInRect:r withHighlight:menuIsShown];
     [i drawAtPoint:p fromRect:NSZeroRect operation:NSCompositeSourceOver fraction:1];
-    [self setNeedsDisplay];
 }
 
 - (void)setActive:(BOOL)flag {
